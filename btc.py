@@ -9,8 +9,7 @@ load_dotenv()
 API_KEY = os.getenv("CCDATA_API_KEY")
 SYMBOL = "BTC-USD"
 MARKET = "ccix"
-URL = f"https://data-api.cryptocompare.com/index/cc/v1/latest/tick?market={MARKET}&instruments={SYMBOL}&api_key={API_KEY}"
-README_PATH = "README.md"
+URL = f"https://data-api.cryptocompare.com/index/cc/v1/latest/tick?market={MARKET}&instruments={SYMBOL}&api_key={API_KEY}"README_PATH = "README.md"
 
 def get_crypto_price():
     """ccdata.io API를 호출하여 비트코인(BTC)의 가격 데이터를 가져옴"""
@@ -86,8 +85,6 @@ def update_readme(price_info):
 
 
 if __name__ == "__main__":
-    while True:
-        price_info = get_crypto_price()
-        update_readme(price_info)
-        print("README.md 파일이 업데이트되었습니다.")
-        time.sleep(120)  # 2분 대기
+    price_info = get_crypto_price()
+    update_readme(price_info)
+    print("README.md 파일이 업데이트되었습니다.")
